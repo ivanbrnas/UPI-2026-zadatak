@@ -112,11 +112,3 @@ frontend/
   src/auth.jsx             kontekst prijavljenog korisnika
   src/pages/               ekrani
 ```
-
-## Prijedlog podjele (prema prezentaciji)
-- **Antonio:** `frontend/src/pages/*`
-- **Niko:** `backend/src/routes/auth.js`, `projects.js`
-- **Jakov:** `backend/src/middleware/auth.js`, rute za zadatke, `backend/test/`
-- **Ivan:** PostgreSQL, `backend/db/schema.sql`, `docker-compose.yml`
-
-Rad na zasebnim granama (`feature/...`) uz pregled koda prije spajanja u `main`.

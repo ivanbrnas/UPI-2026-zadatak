@@ -1,0 +1,108 @@
+/* Forme */
+label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 700; color: #5a4945; }
+input, textarea, select {
+  font: inherit; font-weight: 500; color: var(--text);
+  padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: #fffdfb;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--primary-2); box-shadow: 0 0 0 4px rgba(255, 154, 60, 0.2);
+}
+button {
+  font: inherit; font-weight: 700; padding: 9px 18px; border: 0; border-radius: 10px;
+  background: var(--grad); color: #fff; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(240, 87, 59, 0.3);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(240, 87, 59, 0.38); filter: saturate(1.1); }
+button:active { transform: translateY(0); }
+button.secondary { background: var(--neutral-soft); color: var(--text); box-shadow: none; }
+button.secondary:hover { background: #ebe0da; }
+button.danger { background: linear-gradient(135deg, #d92d4a, #f0573b); box-shadow: 0 4px 12px rgba(217, 45, 74, 0.3); }
+button.link { background: none; color: inherit; padding: 0; text-decoration: underline; box-shadow: none; font-weight: 600; }
+button.link:hover { transform: none; box-shadow: none; }
+.topbar button.link {
+  color: #ffd9c7; text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 217, 199, 0.35);
+}
+.topbar button.link:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.danger-text { color: var(--danger) !important; }
+form.card > button[type='submit'] { width: 100%; padding: 11px; margin-top: 4px; }
+
+/* Poruke */
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; font-weight: 500; }
+.error { background: var(--danger-soft); color: var(--danger); padding: 10px 14px; border-radius: 10px; margin: 10px 0; border-left: 4px solid var(--danger); font-weight: 600; }
+.ok { background: var(--success-soft); color: var(--success); padding: 10px 14px; border-radius: 10px; margin: 10px 0; border-left: 4px solid var(--success); font-weight: 600; }
+
+/* Liste (projekti, clanovi) */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.list li {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: #fffaf6;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+}
+.list li:hover { transform: translateX(4px); border-color: #ffc9a8; background: #fff; box-shadow: var(--shadow-sm); }
+.list li > .muted.small:last-child { flex-basis: 100%; }
+.list a { color: var(--text); text-decoration: none; }
+.list a:hover strong { color: var(--primary); }
+
+/* Oznake */
+.badge {
+  font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: var(--neutral-soft); color: var(--neutral); letter-spacing: 0.02em; white-space: nowrap;
+}
+.badge.owner { background: var(--grad); color: #fff; }
+.badge.p-VISOK { background: var(--danger-soft); color: var(--danger); }
+.badge.p-VISOK::before { content: '▲ '; }
+.badge.p-SREDNJI { background: var(--warning-soft); color: var(--warning); }
+.badge.p-SREDNJI::before { content: '● '; }
+.badge.p-NIZAK { background: var(--success-soft); color: var(--success); }
+.badge.p-NIZAK::before { content: '▼ '; }
+
+/* Status zadatka */
+.status { font-weight: 700; border-width: 1.5px; border-style: solid; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+span.status { display: inline-block; font-size: 0.82rem; cursor: default; }
+.status-NOVO { background: var(--neutral-soft); color: var(--neutral); border-color: #e3d7d1; }
+.status-U_TIJEKU { background: var(--warning-soft); color: var(--warning); border-color: #ffd68f; }
+.status-ZAVRSENO { background: var(--success-soft); color: var(--success); border-color: #a8e6c6; }
+select.status option { background: #fff; color: var(--text); }
+
+
+/* Mobitel / instalirana aplikacija */
+.topbar { padding-top: max(14px, env(safe-area-inset-top)); }
+@media (max-width: 600px) {
+  .topbar { padding: max(10px, env(safe-area-inset-top)) 14px 10px; gap: 8px; }
+  .topbar nav { width: 100%; justify-content: space-between; gap: 4px; }
+  .topbar a { padding: 6px 10px; font-size: 0.95rem; }
+  .topbar .muted { display: none; }
+  main { margin: 18px auto; padding: 0 12px; }
+  h1 { font-size: 1.4rem; }
+  input, select, textarea, button { font-size: 16px; } /* sprjecava zumiranje na mobitelu */
+}
+
+/* Prozor za instalaciju aplikacije */
+.install-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(43, 26, 23, 0.55); backdrop-filter: blur(4px);
+  animation: fadeUp 0.25s ease both;
+}
+.install-card {
+  width: 100%; max-width: 420px; text-align: center;
+  background: var(--card); border-radius: 22px; padding: 28px 24px 20px;
+  box-shadow: var(--shadow-lg);
+}
+.install-card img { border-radius: 22px; box-shadow: 0 8px 22px rgba(240, 87, 59, 0.35); }
+.install-card h2 { margin: 16px 0 6px; font-size: 1.4rem; }
+.install-card .muted { color: var(--muted); margin: 0 0 18px; }
+.install-btn { width: 100%; padding: 13px; font-size: 1.05rem; }
+.install-help {
+  text-align: left; margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+  background: var(--primary-soft); font-size: 0.92rem;
+}
+.install-help p, .install-help ol { margin: 0; }
+.install-help .muted { margin-bottom: 6px; }
+.install-help ol { padding-left: 20px; }
+.install-help li { margin: 4px 0; }
+.install-help code { word-break: break-all; font-size: 0.85em; background: #fff; padding: 1px 5px; border-radius: 6px; }
+.install-skip { display: block; margin: 16px auto 0; color: var(--muted) !important; }

@@ -1,3 +1,103 @@
+/* Topla "sunset" paleta: koralj, mandarina, jantar + tamna cokoladna traka */
+:root {
+  --bg: #fff7ef;
+  --card: #ffffff;
+  --text: #2b1f1d;
+  --muted: #8a7670;
+  --border: #f1e2d8;
+
+  --primary: #f0573b;
+  --primary-2: #ff9a3c;
+  --primary-dark: #c8401f;
+  --primary-soft: #ffe9e1;
+  --accent: #e0457b;
+
+  --danger: #d92d4a;
+  --danger-soft: #fde6ea;
+  --success: #1f9d63;
+  --success-soft: #def7ea;
+  --warning: #c77700;
+  --warning-soft: #fff1d6;
+  --neutral: #6f625e;
+  --neutral-soft: #f3ece8;
+
+  --grad: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  --shadow-sm: 0 1px 2px rgba(80, 40, 20, 0.06), 0 2px 6px rgba(80, 40, 20, 0.05);
+  --shadow: 0 4px 14px rgba(120, 50, 20, 0.08), 0 1px 3px rgba(120, 50, 20, 0.06);
+  --shadow-lg: 0 12px 30px rgba(200, 70, 30, 0.16);
+  --radius: 16px;
+
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 500px at 100% -10%, rgba(255, 154, 60, 0.18), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(224, 69, 123, 0.12), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+main { max-width: 1150px; margin: 32px auto; padding: 0 16px; animation: fadeUp 0.35s ease both; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
+h1 { font-size: 1.7rem; margin: 0 0 16px; }
+h2 { font-size: 1.2rem; margin: 0 0 14px; }
+h3 { font-size: 1rem; margin: 0 0 10px; }
+.card > h1, .card > h2 { display: flex; align-items: center; gap: 10px; }
+.card > h1::before, .card > h2::before {
+  content: ''; width: 6px; height: 1.1em; border-radius: 4px; background: var(--grad); flex: none;
+}
+a { color: var(--primary-dark); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Gornja traka */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding: 14px 28px;
+  background: linear-gradient(100deg, #2b1a17 0%, #4a2219 55%, #7a2d1d 100%);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(60, 20, 10, 0.25);
+}
+.topbar nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.topbar a {
+  color: #ffd9c7; text-decoration: none; font-weight: 600;
+  padding: 7px 14px; border-radius: 999px; transition: background 0.2s, color 0.2s;
+}
+.topbar a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.topbar a.active { background: var(--grad); color: #fff; box-shadow: 0 4px 12px rgba(240, 87, 59, 0.45); }
+.topbar .muted { color: #e6bfae; margin: 0 6px 0 10px; font-size: 0.9rem; }
+.topbar .muted::before { content: '👤 '; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em; }
+.brand::before {
+  content: '✓'; display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 10px;
+  background: var(--grad); color: #fff; font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(240, 87, 59, 0.5);
+}
+
+/* Kartice i raspored */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; box-shadow: var(--shadow);
+  transition: box-shadow 0.25s;
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.narrow { max-width: 420px; margin: 56px auto; position: relative; overflow: hidden; }
+.narrow::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 6px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2), var(--accent));
+}
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+.center { text-align: center; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
 /* Forme */
 label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 700; color: #5a4945; }
 input, textarea, select {
@@ -67,6 +167,22 @@ span.status { display: inline-block; font-size: 0.82rem; cursor: default; }
 .status-ZAVRSENO { background: var(--success-soft); color: var(--success); border-color: #a8e6c6; }
 select.status option { background: #fff; color: var(--text); }
 
+/* Tablice */
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { font-size: 0.74rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; background: #fff6ef; }
+th:first-child { border-top-left-radius: 10px; }
+th:last-child { border-top-right-radius: 10px; }
+tbody tr { transition: background 0.15s; }
+tbody tr:hover { background: #fff6f0; }
+tbody tr td:first-child { border-left: 4px solid transparent; }
+tbody tr:hover td:first-child { border-left-color: var(--primary-2); }
+tr.done td { opacity: 0.55; }
+tr.done strong { text-decoration: line-through; }
+
+.subform { margin-top: 20px; padding: 18px; border: 1.5px dashed #ffc9a8; border-radius: 12px; background: #fffaf6; }
+.placeholder { border-style: dashed; border-color: #ffc9a8; background: linear-gradient(135deg, #fffaf6, #fff1f4); }
+hr { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
 
 /* Mobitel / instalirana aplikacija */
 .topbar { padding-top: max(14px, env(safe-area-inset-top)); }

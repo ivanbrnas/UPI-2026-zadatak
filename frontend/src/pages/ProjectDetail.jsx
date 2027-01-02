@@ -1,5 +1,5 @@
 // UR-03 uredivanje/brisanje, UR-04 clanovi, UR-05 dodjela zadatka
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
@@ -20,6 +20,9 @@ export default function ProjectDetail() {
   const [form, setForm] = useState({ naziv: '', opis: '' });
   const [newMember, setNewMember] = useState('');
   const [task, setTask] = useState(emptyTask);
+  const [editTaskId, setEditTaskId] = useState(null); // null = forma zadaje novi zadatak
+  const [saved, setSaved] = useState(null); // zadnji spremljeni zadatak, za potvrdu
+  const taskForm = useRef(null);
 
   const isOwner = project?.uloga === 'VLASNIK';
 
@@ -40,6 +43,7 @@ export default function ProjectDetail() {
 
   const run = async (fn) => {
     setError('');
+    setSaved(null);
     try { await fn(); await load(); } catch (err) { setError(err.message); }
   };
 
@@ -56,14 +60,28 @@ export default function ProjectDetail() {
   const addMember = (e) => { e.preventDefault(); run(async () => { await api(`/projects/${id}/members`, { method: 'POST', body: { email: newMember } }); setNewMember(''); }); };
   const removeMember = (uid) => run(() => api(`/projects/${id}/members/${uid}`, { method: 'DELETE' }));
 
-  const createTask = (e) => {
+  const closeTaskForm = () => { setTask(emptyTask); setEditTaskId(null); };
+  const startEditTask = (t) => {
+    setSaved(null);
+    setEditTaskId(t.id);
+    setTask({ naslov: t.naslov, opis: t.opis || '', izvrsitelj_id: t.izvrsitelj_id ?? '', rok: t.rok || '', prioritet: t.prioritet });
+    taskForm.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const saveTask = (e) => {
     e.preventDefault();
     run(async () => {
-      await api(`/projects/${id}/tasks`, { method: 'POST', body: { ...task, izvrsitelj_id: task.izvrsitelj_id ? Number(task.izvrsitelj_id) : null } });
-      setTask(emptyTask);
+      const body = { ...task, izvrsitelj_id: task.izvrsitelj_id ? Number(task.izvrsitelj_id) : null };
+      const result = editTaskId
+        ? await api(`/tasks/${editTaskId}`, { method: 'PUT', body })
+        : await api(`/projects/${id}/tasks`, { method: 'POST', body });
+      setSaved(result);
+      closeTaskForm();
     });
   };
-  const deleteTask = (tid) => run(() => api(`/tasks/${tid}`, { method: 'DELETE' }));
+  const deleteTask = (tid) => run(async () => {
+    await api(`/tasks/${tid}`, { method: 'DELETE' });
+    if (tid === editTaskId) closeTaskForm();
+  });
   const changeStatus = (tid, status) => run(() => api(`/tasks/${tid}/status`, { method: 'PATCH', body: { status } }));
 
   if (!project) return <div className="card"><ErrorMsg error={error} />{!error && 'Ucitavanje…'}</div>;
@@ -114,7 +132,12 @@ export default function ProjectDetail() {
                         </select>
                       ) : <span className={`status status-${t.status}`}>{STATUS[t.status]}</span>}
                     </td>
-                    {isOwner && <td><button className="link danger-text" onClick={() => deleteTask(t.id)}>Obrisi</button></td>}
+                    {isOwner && (
+                      <td>
+                        <button className="link" onClick={() => startEditTask(t)}>Uredi</button>{' '}
+                        <button className="link danger-text" onClick={() => deleteTask(t.id)}>Obrisi</button>
+                      </td>
+                    )}
                   </tr>
                 );
               })}
@@ -122,9 +145,14 @@ export default function ProjectDetail() {
           </table>
 
           {isOwner && (
-            <form onSubmit={createTask} className="subform">
-              <h3>Zadaj novi zadatak</h3>
-              <label>Naslov<input value={task.naslov} onChange={(e) => setTask({ ...task, naslov: e.target.value })} required /></label>
+            <form onSubmit={saveTask} className="subform" ref={taskForm}>
+              <h3>{editTaskId ? 'Uredi zadatak' : 'Zadaj novi zadatak'}</h3>
+              {saved && (
+                <div className="ok" role="status">
+                  Zadatak je spremljen: {saved.naslov} · Izvrsitelj: {members.find((m) => m.id === saved.izvrsitelj_id)?.ime || 'nije dodijeljen'} · Rok: {formatDate(saved.rok)} · Prioritet: {PRIORITET[saved.prioritet]} · Status: {STATUS[saved.status]}
+                </div>
+              )}
+              <label>Naslov<input maxLength={200} value={task.naslov} onChange={(e) => setTask({ ...task, naslov: e.target.value })} required /></label>
               <label>Opis<textarea value={task.opis} onChange={(e) => setTask({ ...task, opis: e.target.value })} rows={2} /></label>
               <div className="row">
                 <label>Izvrsitelj
@@ -140,7 +168,10 @@ export default function ProjectDetail() {
                   </select>
                 </label>
               </div>
-              <button type="submit">Dodijeli zadatak</button>
+              <div className="row">
+                <button type="submit">{editTaskId ? 'Spremi izmjene' : 'Dodijeli zadatak'}</button>
+                {editTaskId && <button type="button" className="secondary" onClick={closeTaskForm}>Odustani</button>}
+              </div>
             </form>
           )}
         </section>
